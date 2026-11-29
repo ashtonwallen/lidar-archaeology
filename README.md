@@ -1,41 +1,41 @@
 <!-- public -->
 # lidar-archaeology
 
-Screening open lidar data for ancient sites that haven't been recorded, in three regions. No new site has been found, and candidate coordinates aren't published. The project is on hold.
+Searches of public lidar data for unrecorded archaeological sites in Mexico, Ohio, and England. The detectors found known sites but no new ones. Candidate coordinates are withheld. The project is on hold.
 
 | Region | Target | Status |
 |---|---|---|
-| Mexico | Mound groups in southern Tamaulipas and the Huasteca | Dropped. The best groups fall inside an area INAH already surveyed |
-| Ohio | Hopewell ring earthworks | Not continued. All 36 top hits were modern or natural features |
-| England | Roman roads along gaps in the Itiner-e map | Not continued. Every hit was a hedge, field boundary, drain or stream bank |
+| Mexico | Mound groups in southern Tamaulipas and the Huasteca | The best candidates are in an area INAH already surveyed. |
+| Ohio | Hopewell ring earthworks | All 36 top candidates were modern or natural features. |
+| England | Roman roads along gaps in the Itiner-e map | Every candidate was a hedge, field boundary, drain, or stream bank. |
 
 ## Mexico
 
-Used INEGI's 5 m elevation tiles, but only 9,140 of the 26,333 tiles come from real lidar. The rest are photogrammetry, which can't show mounds. Ran pilots in southern Tamaulipas and the Huasteca. In open farmland the method works and ranks the Tres Zapotes mound group first out of 28. The best mound groups in the Huasteca fall inside the area INAH surveyed in 1978–82, so they've probably been recorded already. The downloaded tiles were deleted.
+Of INEGI's 26,333 elevation tiles at 5 m resolution, 9,140 come from lidar. The photogrammetry tiles can't resolve mounds. Trial searches in open farmland ranked the known Tres Zapotes mound group first out of 28. The best Huasteca candidates fall within INAH's 1978–82 survey area and are probably already recorded. The downloaded tiles were deleted.
 
 ## Ohio: Hopewell earthworks
 
-The ring detector (`scripts/ohio_rings.py`) runs on USGS 1 m lidar, read straight from the public bucket. It finds the Hopeton and High Bank earthworks and both great circles at Newark. A scan of 71 of 128 tiles in central Ohio turned up about 1,900 rings, and a pond filter was added after the first reviews. The top 36 hits were all farm ponds, stream channels, wetlands, farmsteads or construction sites.
+The [ring detector](scripts/ohio_rings.py) reads USGS 1 m lidar from the public bucket. It found Hopeton, High Bank, and both great circles at Newark. A scan of 71 of 128 central Ohio tiles flagged about 1,900 rings. The top 36 were farm ponds, stream channels, wetlands, farmsteads, or construction sites. The first reviews led to a filter for ponds.
 
 ## England: Roman roads
 
-The straight-ridge detector (`scripts/roman_detect.py`) runs on the Environment Agency's 1 m terrain model, along road segments that the Itiner-e dataset marks as hypothetical. In its test area, Ackling Dyke comes out as the strongest line. Across 8 segments, about 50 km in all, every hit was a hedge bank, field boundary, drain or stream bank.
+The [straight-ridge detector](scripts/roman_detect.py) searches the Environment Agency's 1 m terrain model along hypothetical segments in Itiner-e. It ranked Ackling Dyke first in the test area. The eight hypothetical segments covered about 50 km. Every hit was a hedge bank, field boundary, drain, or stream bank.
 
-There are two known weaknesses. OpenStreetMap is missing most hedges, so the filter for modern features lets them through. And the hypothetical segments tend to be short gaps between known stretches, often running through towns or quarries.
+The modern-feature filter misses most hedges because OpenStreetMap has little hedge coverage. The hypothetical stretches are often short gaps in towns or quarries.
 
-The same detector was also tried on a few Itiner-e segments in France using IGN LiDAR HD, with the Roman town of Bavay as the known test site. That run wasn't written up, and its candidate images aren't included.
+A separate trial used IGN LiDAR HD on a few Itiner-e segments in France, with the Roman town of Bavay as the test site. The trial was never written up, and the candidate images are omitted.
 
 ## Next steps
 
-- Removing hedges using the surface model (surface height minus ground height)
-- Spain, using the full Itiner-e dataset
-- Ireland, where the national monument record is public, so a hit can be checked against known sites before spending time on it
+- Filter hedges by comparing surface height with ground height.
+- Try the full Itiner-e dataset in Spain.
+- In Ireland, check candidates against the public national monument record before reviewing imagery.
 
-## Layout
+## Code and data
 
-`scripts/` has the code for downloading, detecting, ranking and cutting image chips. The elevation tiles, caches, scan outputs and ranked candidate lists aren't in the repo, and `DATA.md` and `data-manifest.csv` list them with their sizes and SHA-256 hashes.
+[`scripts/`](scripts/) downloads tiles, runs the detectors, ranks candidates, and crops images for review. [`DATA.md`](DATA.md) and [`data-manifest.csv`](data-manifest.csv) list omitted tiles, caches, outputs, and candidate lists with their sizes and SHA-256 hashes.
 
-Nothing has been checked on the ground. Worked on with AI tools.
+The findings are based on imagery and still need field checks. AI tools helped with the work.
 
 ## License
 
