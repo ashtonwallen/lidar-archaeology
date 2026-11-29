@@ -1,38 +1,42 @@
 <!-- public -->
 # lidar-archaeology
 
-Screening open lidar for undocumented ancient sites. Three regions tried. No new site found. Candidate coordinates are not published.
+Screening open lidar data for ancient sites that haven't been recorded, in three regions. No new site has been found, and candidate coordinates aren't published. The project is on hold.
+
+| Region | Target | Status |
+|---|---|---|
+| Mexico | Mound groups in southern Tamaulipas and the Huasteca | Dropped. The best groups fall inside an area INAH already surveyed |
+| Ohio | Hopewell ring earthworks | Not continued. All 36 top hits were modern or natural features |
+| England | Roman roads along gaps in the Itiner-e map | Not continued. Every hit was a hedge, field boundary, drain or stream bank |
 
 ## Mexico
 
-INEGI 5 m elevation tiles. Only 9,140 of 26,333 tiles are real lidar; the rest are photogrammetry and can't show mounds. Pilots in southern Tamaulipas and the Huasteca. The method works in open farmland: it ranks the Tres Zapotes mound group first of 28. The best Huasteca mound groups fall inside the area of INAH's 1978–82 Huaxteca survey, so they're probably already recorded. Dropped, and the downloaded tiles deleted.
+Used INEGI's 5 m elevation tiles, but only 9,140 of the 26,333 tiles come from real lidar. The rest are photogrammetry, which can't show mounds. Ran pilots in southern Tamaulipas and the Huasteca. In open farmland the method works and ranks the Tres Zapotes mound group first out of 28. The best mound groups in the Huasteca fall inside the area INAH surveyed in 1978–82, so they've probably been recorded already. The downloaded tiles were deleted.
 
-## Ohio: Hopewell rings
+## Ohio: Hopewell earthworks
 
-Ring detector (`scripts/ohio_rings.py`) on USGS 1 m lidar, read straight from the public bucket. It finds Hopeton, High Bank and both Newark great circles. Central Ohio scan: 71 of 128 tiles, about 1,900 rings. A pond filter was added after the first reviews. 36 top hits reviewed: all farm ponds, stream channels, wetland basins, farmsteads or construction. Not continued.
+The ring detector (`scripts/ohio_rings.py`) runs on USGS 1 m lidar, read straight from the public bucket. It finds the Hopeton and High Bank earthworks and both great circles at Newark. A scan of 71 of 128 tiles in central Ohio turned up about 1,900 rings, and a pond filter was added after the first reviews. The top 36 hits were all farm ponds, stream channels, wetlands, farmsteads or construction sites.
 
 ## England: Roman roads
 
-Straight-ridge detector (`scripts/roman_detect.py`) on Environment Agency 1 m DTM, run along hypothetical segments from the Itiner-e road dataset. Finds Ackling Dyke as the strongest line in its test box. 8 segments searched, about 50 km. Every hit was a hedge bank, field boundary, drain or stream bank.
+The straight-ridge detector (`scripts/roman_detect.py`) runs on the Environment Agency's 1 m terrain model, along road segments that the Itiner-e dataset marks as hypothetical. In its test area, Ackling Dyke comes out as the strongest line. Across 8 segments, about 50 km in all, every hit was a hedge bank, field boundary, drain or stream bank.
 
-Known weaknesses: OpenStreetMap misses most hedges, so the modern-feature mask lets them through. "Hypothetical" segments are short gap-fillers, often through towns or quarries.
+There are two known weaknesses. OpenStreetMap is missing most hedges, so the filter for modern features lets them through. And the hypothetical segments tend to be short gaps between known stretches, often running through towns or quarries.
 
-A short follow-up ran the same detector on a few Itiner-e segments in France (IGN LiDAR HD), with Bavay as the control. It wasn't written up, and its candidate chips are left out.
+The same detector was also tried on a few Itiner-e segments in France using IGN LiDAR HD, with the Roman town of Bavay as the known test site. That run wasn't written up, and its candidate images aren't included.
 
-## Ideas not tried
+## Next steps
 
-- Mask hedges with the surface model (DSM minus DTM)
-- Spain with the full Itiner-e file
-- Ireland, where the monument register is public, so novelty can be checked up front
+- Removing hedges using the surface model (surface height minus ground height)
+- Spain, using the full Itiner-e dataset
+- Ireland, where the national monument record is public, so a hit can be checked against known sites before spending time on it
 
 ## Layout
 
-`scripts/` holds download, detection, ranking and image-chip code. Elevation tiles, caches, scan outputs and ranked candidate lists are left out. `DATA.md` and `data-manifest.csv` list them with size and SHA-256.
+`scripts/` has the code for downloading, detecting, ranking and cutting image chips. The elevation tiles, caches, scan outputs and ranked candidate lists aren't in the repo, and `DATA.md` and `data-manifest.csv` list them with their sizes and SHA-256 hashes.
 
-Status: parked.
-
-Worked on with AI tools. Nothing has been checked on the ground.
+Nothing has been checked on the ground. Worked on with AI tools.
 
 ## License
 
-Code: MIT. Text: CC BY 4.0. Lidar data stays under its provider's terms.
+Code is MIT. Text is CC BY 4.0. Lidar data stays under its provider's terms.
