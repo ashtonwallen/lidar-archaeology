@@ -1,0 +1,73 @@
+Roscommon ringfort lidar pilot
+
+Run with uv and Python 3.12 from the ireland folder. The retained input
+manifests record the selected grid, dataset queries, raw archives and data
+hashes. The stored local files reproduce the original run if live catalogues
+change. Keep candidate coordinates, review sheets and imagery local.
+
+Sources
+
+The Geological Survey Ireland Phase 2 coverage service advertises 2 km
+archives. Terrain pixels use Irish Transverse Mercator (EPSG:2157) with a
+native 1 m grid and vertical metres. Read validity from the downloaded data.
+https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_Phase2_IE26_ITM/MapServer/12
+
+The National Monuments Service Sites and Monuments Record is the live
+official register. The service provides point locations and location zones.
+The zones describe positional uncertainty and the survey text gives the
+measured enclosure dimensions where available.
+https://data.gov.ie/dataset/national-monuments-service-archaeological-survey-of-ireland
+
+The National Monuments Service guide describes the typical 20–60 m diameter
+and the earthen bank and ditch morphology of a rath.
+https://www.archaeology.ie/sites/default/files/media/publications/nms-farmers-journal-07.pdf
+
+The local review sheet uses Esri World Imagery for the shortlisted points.
+Imagery acquisition dates vary by location.
+https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
+
+Input assembly
+
+The source archives contain elevation TIFFs. The provisional 2 × 2 block
+lost much of its usable area to source NoData. The final terrain plan adds
+one adjoining tile to the southern 2 × 2 block, using extant register
+records and data coverage before inspecting detector responses. Preserve
+the unfilled southeast corner of the bounding rectangle in the mosaic.
+
+  uv run --no-project --python 3.12 --with requests --with py7zr --with rasterio --with numpy python fetch_terrain.py --plan inputs/terrain_plan.json
+  uv run --no-project --python 3.12 fetch_register.py --bounds 582000 758000 588000 762000
+
+Detector and evaluation
+
+The detector runs on the native 1 m DTM. It proposes rings from paired bank
+and outer ditch responses at 2 m and refines at 1 m. It measures angular
+continuity, rejects long gaps, and penalizes common false responses from
+flat-floored depressions, drainage and extending linear features. The input
+paths and output manifest contain the full parameter list and checksums.
+It reads the DTM and optional aligned DSM. The register joins happen after
+the ranks are frozen.
+
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio python detect.py --synthetic
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio python detect.py
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio --with matplotlib --with pillow --with requests python evaluate.py --missed-controls
+
+The primary audit uses twelve distinct locations. A possible catalogue
+association requires the record point to fall within 70% of the fitted bank
+radius plus 3 m, capped at 20 m, of the fitted centre. Verify each proposed
+match visually. The test of record coverage uses a 120 × 120 m footprint
+around the catalogue point and requires a finite centre pixel and at least
+95% finite DTM pixels.
+Record proximity and physical survival are separate checks. The first 12
+labels, including modern or natural explanations, are kept in out/review.
+
+Rejection audit
+
+Replay the frozen coarse proposals with the same DTM and detector script.
+The audit checks the hashes and exact coarse count before comparing the top
+eight spatially separated rejects and examining the known records locally.
+The replay applies the frozen detector thresholds and archived ranking.
+
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio python audit_proposals.py --register inputs/register.json --site RO041-123---- --site RO041-124----
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio --with matplotlib --with pillow --with requests python evaluate.py --ranked out/audit/rejected.csv --output out/audit/review --limit 8
+
+Use the separate ranks in out/audit/review for the image assessment.

@@ -1,0 +1,24 @@
+Roscommon terrain inputs
+
+Rebuild the selected mosaic in this folder after creating the compact public SMR registry file.
+
+    uv run --no-project --python 3.12 --with requests --with py7zr --with rasterio --with numpy python fetch_terrain.py --plan inputs/terrain_plan.json
+
+The script queries Geological Survey Ireland's Phase 2 tile index for Roscommon at 1 m, in EPSG:2157. It caches the tile index at inputs/gsi_roscommon_tiles.json and the original archives under inputs/raw/. The selected five archives each contain one Float32 elevation GeoTIFF and no separate DSM. The native elevations were copied onto the combined 1 m grid with no interpolation. NoData and the uncovered southeast tile position are preserved as −32767. The reopened output was verified pixel for pixel against the assembled arrays. The GSI vertical datum is Malin Head and the elevations are in metres.
+
+The selected terrain comprises five adjoining 2 km tiles in a 6 km × 4 km rectangular envelope. The nominal tile union is 20 km². Actual non-NoData coverage is 10.441 km², retained at native resolution in inputs/dtm_valid.tif. Seven ringforts have valid centers and at least 95% valid pixels within a centered 120 m square. Three of those references retain known surface relief according to the public registry. RO041-022 is a bank-and-scarp example with no visible fosse. The current registry text supplies later observations that qualify some of its earlier earthwork measurements.
+
+Block selection used registered control counts, descriptions and original raster NoData alone. The three complete 2×2 options had 7.383, 10.238 and 5.973 km² of valid raster coverage. Each offered two documented extant controls with suitable coverage. Adding one east-adjacent tile to the southern option gave the third extant control without adding a disconnected search area. The initial central-block manifest is preserved as inputs/terrain_manifest_central_provisional.json. The exact final plan, raster source hashes, area and reference coverage are recorded in inputs/terrain_plan.json and inputs/terrain_manifest.json.
+
+The agency's 1 m Phase 2 ImageServer serves U8 hillshade. The archive rasters carry real elevation values. On a 400 m square of P_584760, 159,784 finite aligned pixels gave a Pearson correlation of 0.958 between the GSI-labelled DTM hillshade and hillshade predicted from finite-difference surface normals from the archive elevation grid. This independently checks the DTM interpretation of the archived single-band product. No DSM from this flight was identified in the five archives or in the Phase 2 image-service registry.
+
+Contains Irish Public Sector Data (Geological Survey Ireland) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.
+
+GSI Phase 2 tile index and source archives
+https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_Phase2_IE26_ITM/FeatureServer/12
+
+GSI Phase 2 published DTM hillshade and vertical-datum description
+https://gsi.geodata.gov.ie/imagehost/rest/services/Lidar/IE_GSI_LiDAR_DTM_HS_GSI_Phase2_1m_IE26_ITM_MH_TIFF/ImageServer
+
+GSI Open Topographic Lidar Data catalogue and required attribution
+https://data.gov.ie/dataset/open-topographic-lidar-data

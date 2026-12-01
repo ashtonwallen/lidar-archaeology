@@ -1,0 +1,56 @@
+Roscommon ringfort lidar pilot
+2026-12-01 | Pilot complete. One known rath recovered, two missed.
+
+The blind run retained one of 14,505 coarse proposals. It recovered the
+registered Lisnagroagh rath (RO041-013----), with paired bank and outer ditch
+relief in 14 of 16 sectors. No previously unrecorded leads passed review.
+The pilot missed its starting criterion of three distinct corroborated
+ringforts among the first twelve locations. Coverage stayed within the pilot.
+
+Coverage and reference sites
+
+Five adjoining Geological Survey Ireland tiles supplied 10.440818 km² of
+valid 1 m bare-earth lidar. The nominal tile area was 20 km². A preliminary
+tile-index selection overstated the valid area, so the final block used
+native NoData and the known site descriptions before the detector was run.
+The GSI archive supplied a DTM. An aligned DSM was unavailable.
+
+Seven registered raths had at least 95% valid coverage in a 120 m square
+around a valid centre. Three retained documented banks or scarps. Four are
+cropmark records or sites documented as removed. The live Sites and
+Monuments Record and the historical Register of Monuments and Places were
+checked separately. Heritage coordinates supplied selection and validation.
+The frozen detector read terrain alone. See TERRAIN_METHOD.txt.
+
+Known controls
+
+Lisnagroagh | Recovered at rank 1. The 23.25 m bank and 31.25 m ditch radii
+              agree with the visible enclosure. Fitted centre separation
+              from the register point is 0.71 m. This measures agreement
+              with the record, whose position inherits map uncertainty.
+Carrowkeel  | Missed. The lidar shows a locally angular double enclosure.
+              The strongest nearby circular fit returned 5 of 16 paired
+              sectors. The fit nearest the record returned 4 of 16.
+Stonepark   | Missed. The broad oval bank and straight crossing wall are
+              visible in the lidar. The register records no visible fosse.
+              The strongest circular fit returned 4 of 16 paired sectors.
+
+An independent output check compared the retained feature with the relief,
+current aerial mosaic, and public record. Control coverage and observations
+are in out/review. The two missed controls produced coarse proposals and had
+adequate data. Their paired relief failed before full native-grid refinement.
+
+Rejected proposals
+
+Replayed all 14,505 coarse proposals and reviewed eight distinct high scorers
+that failed the native paired-sector precheck. The set included six locations
+with road, farm or other disturbed features, a pond-like depression at the
+edge of a fit, and Carrowkeel itself. Both documented former tree-rings in
+the searched block also failed the paired-sector check. Bank-and-ditch
+continuity removed these confounders and also discarded real archaeology.
+The successful retained result shows that this lidar can make a rath clear.
+The one retained shape and three positive controls provide limited evidence
+about ranking or detection rates elsewhere.
+
+See REPRODUCE.txt for the frozen run, register join and audit commands.
+Exact search outputs, coordinates, imagery and review sheets are local.

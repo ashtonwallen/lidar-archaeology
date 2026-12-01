@@ -9,6 +9,7 @@ Searches of public lidar and satellite imagery for unrecorded archaeological sit
 | Ohio | Hopewell ring earthworks | All 36 top candidates were modern or natural features. |
 | England | Roman roads along gaps in the Itiner-e map | Every candidate was a hedge, field boundary, drain, or stream bank. |
 | Southern Amazon | Geometry in recent forest clearings | Sentinel‑2 resolved two published ditch traces. A 124-chip pilot reviewed 21 spots and yielded zero leads. [Methods and results](amazon/RESEARCH_STATUS.txt) |
+| County Roscommon | Earthen ringforts | Lidar recovered Lisnagroagh, one of three surviving controls. The 10.44 km² pilot yielded no new leads. [Methods and results](ireland/RESEARCH_STATUS.txt) |
 
 ## Mexico
 
