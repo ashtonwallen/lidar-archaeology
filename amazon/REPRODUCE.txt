@@ -1,0 +1,64 @@
+Reproduction
+
+Run from the amazon directory with uv and Python 3.12. Set EE_PROJECT to an
+Earth Engine-enabled Cloud project and use a saved Earth Engine login.
+The scripts use OAuth credentials through Earth Engine's client library.
+
+Known-site visibility
+
+The local inputs/controls.json holds a list of id, name, longitude, latitude,
+source, reference, and traces. Each trace has shape and coordinates in WGS84
+longitude, latitude order. See FEASIBILITY.md for the catalogue and outline
+sources. Give each site a stable id. The source outline uses a repeated endpoint
+for closed shapes. Keep the original point and trace definitions together.
+
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj python composites.py --project $env:EE_PROJECT
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj --with scipy --with matplotlib python visibility.py
+
+The control chips are in out/chips. The score table and original-resolution
+view sheets are in out/visibility. The numerical gate and visual interpretation
+are recorded separately in FEASIBILITY.md. Recheck current access if Earth
+Engine collections change. Archive the exact masks and chips to reproduce this
+run against the same data.
+
+Recent-loss search
+
+The inventory is a stratified sample of clearing components. Its summary gives
+the search boundaries, sampling scale, source year and coverage. Region-wide
+area estimates in that summary are approximate.
+
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj --with requests --with scipy --with pyshp --with shapely python frontier.py --project $env:EE_PROJECT
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj python download_frontier.py --project $env:EE_PROJECT
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj --with scipy python detector.py --workers 4 --per-tile 12
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj --with scipy --with matplotlib --with pillow --with requests python review.py --balance-shapes
+
+Inventory, masks, chips, ranked shapes, and review sheets are under out/frontier.
+Run the review tool only on a short list. It fetches Esri World Imagery for
+at most twelve ranked spots per run. Current World Imagery can predate clearing.
+The shape rankings are intended for visual triage. A published-register match
+can establish prior recording. An unmatched shape still needs independent
+evidence about its origin and age.
+
+Exposed-ground rerun
+
+The loss-only review was dominated by roads and vegetation texture. Download
+seasonal Dynamic World masks for the same chips. Keep the baseline results and
+exclude centers within 100 m of the first review during the second shortlist.
+
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj python open_land.py --project $env:EE_PROJECT --workers 8
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj --with scipy python detector.py --workers 4 --per-tile 12 --chips out/frontier/open_chips --output out/frontier/open_run
+  uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj --with scipy --with matplotlib --with pillow --with requests python review.py --chips out/frontier/open_chips --ranked out/frontier/open_run/ranked.csv --output out/frontier/open_run/review --balance-shapes --limit 9 --exclude-reviewed out/frontier/review/review_balanced.csv
+
+Dynamic World is produced for the Dynamic World Project by Google in
+partnership with National Geographic Society and the World Resources Institute.
+https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1
+
+Review imagery source is Esri World Imagery (Esri, Vantor, Earthstar
+Geographics, and the GIS User Community).
+https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer
+
+For a spot surviving image review, pass its original rank from the private
+review CSV to the novelty lookup. The inputs/novelty_private/SOURCES.txt file
+describes the source catalogues and exact downloaded versions.
+
+  uv run --no-project --python 3.12 novelty.py out/frontier/review/review_balanced.csv --ranks SURVIVOR_RANK --live-iphan

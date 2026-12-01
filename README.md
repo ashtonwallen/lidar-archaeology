@@ -1,13 +1,14 @@
 <!-- public -->
 # lidar-archaeology
 
-Searches of public lidar data for unrecorded archaeological sites in Mexico, Ohio, and England. The detectors found known sites but no new ones. Candidate coordinates are withheld. The project is on hold.
+Searches of public lidar and satellite imagery for unrecorded archaeological sites. The detectors recovered some known sites. The reviewed shortlists yielded no new leads. Candidate coordinates are withheld.
 
 | Region | Target | Status |
 |---|---|---|
 | Mexico | Mound groups in southern Tamaulipas and the Huasteca | The best candidates are in an area INAH already surveyed. |
 | Ohio | Hopewell ring earthworks | All 36 top candidates were modern or natural features. |
 | England | Roman roads along gaps in the Itiner-e map | Every candidate was a hedge, field boundary, drain, or stream bank. |
+| Southern Amazon | Geometry in recent forest clearings | Sentinel‑2 resolved two published ditch traces. A 124-chip pilot reviewed 21 spots and yielded zero leads. [Methods and results](amazon/RESEARCH_STATUS.txt) |
 
 ## Mexico
 

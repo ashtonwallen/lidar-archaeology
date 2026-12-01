@@ -1,0 +1,73 @@
+Southern Amazon geometric earthworks
+2026-12-01 | Visibility test passed. Two frontier shortlists yielded zero leads.
+
+Test cloud-masked June–September Sentinel-2 surface reflectance at published
+open-pasture earthworks before looking outside the control sites. Use 2021 and
+2023–2026. Keep the 10 m visible/NIR bands and NDVI separate from the 20 m
+SWIR bands and NDMI. Check changes between seasons for contrast that disappears
+in absolute reflectance. Record effective coverage and skip obscured controls.
+
+The condition for advancing is a recognizable ditch trace at a defensible
+published location. Look for continuity around most of a circle or along at
+least three sides of a square, or along the base and arms of a U. Treat a
+single dark edge, a field boundary, and a geometry apparent only under an
+outline as ambiguous. Compare the same trace across separate years and
+with translated traces in nearby open land. A trace visible only in a year
+difference needs repetition in a second comparison. The controls are a
+best-case visibility test for exposed ditches, with no region-wide claims.
+
+If the test passes, restrict the next stage to 2023+ forest-loss patches
+outside Acre in the specified southern Amazon search area. Keep candidate
+locations local. The test is independent of Planet and high-resolution
+basemap availability.
+
+Results
+
+- Seven known sites and 14 published traces tested. The Fazenda Atlântica
+  square and one Fazenda Colorada U-shaped ditch were visible and had
+  repeatable line contrast in the 2024 and 2026 dry-season composites.
+- Standalone detector recovered those two traces and the Fazenda Atlântica
+  circle on unmasked controls. U-shapes dominated the control rankings.
+  FEASIBILITY.md describes the fixed-trace test. The separate detector-control
+  benchmark is in out/detector_controls/localization.json.
+- Selected and downloaded all 124 frontier chips across eight search areas.
+  The chips contained 74.00 square km of mapped loss before subtracting mask
+  overlap. Looked at 2023–25 Hansen loss and Jan–Jul 2026 GLAD-S2 alerts.
+  See FRONTIER_METHOD.txt and out/frontier/summary.json for extent and limits.
+- Planet's canonical Americas asset and legacy variants were unavailable to
+  this Earth Engine login. Sentinel-2 supplied the search imagery.
+- The loss-mask-only detector ranked 1,412 shapes. Reviewed four per family.
+  Five followed tracks or field boundaries. Seven had vegetation-driven or
+  incomplete geometry. Every reviewed spot had an Esri image and a dated
+  Sentinel-2 before/after pair.
+- The second pass required exposed grass, crops or bare soil within the loss
+  mask. Used the seasonal median Dynamic World probability sum of at least
+  0.50, tree probability below 0.40 and at least three Dynamic World scenes.
+  At least 70% of each accepted trace lay on exposed loss ground. In 2026 the
+  summed intersection covered 2.69 square km across the sample. Twenty-six
+  chips had some exposed loss in at least one tested post-loss season.
+- The exposed-ground run retained 80 ranked shapes (36 U-shapes, 30 circles,
+  14 squares). Reviewed three per shape family after excluding previously
+  viewed locations within 100 m. Seven were consistent with field rows,
+  tracks or clearing edges. Two were diffuse or incomplete vegetation marks.
+- Twenty-one spots were reviewed across the two passes. Zero advanced to
+  novelty screening. The local novelty lookup was validated on the seven
+  published controls and can compare survivors against the Acta catalogue,
+  Nature supplement, Jacobs map and IPHAN public point/polygon services.
+  The public IPHAN query uses coarse tiles. Registers have incomplete
+  coverage and cannot establish novelty on their own.
+
+Interpretation
+
+The results apply to a small sample restricted by size, region, date, recent
+loss and exposure. Seasonal reflectance contrast varies, and target
+ditches can be narrower than the pixel support. Forest-loss products include
+tree-cover disturbance and can map areas with remaining trees or regrowth.
+The 2026 cohort ends in July and is confined to the GLAD-S2 forest mask.
+Esri acquisition dates were unspecified and several panels show pre-clearing
+canopy relative to the dated Sentinel-2 scenes. Cover was estimated from a
+Sentinel-2-derived classifier and favors readily exposed sites.
+
+See REPRODUCE.txt for commands. Local sheets and individual review decisions
+are in out/frontier/review and out/frontier/open_run/review. Keep the inventory,
+chips, ranks, shortlist coordinates and imagery in the local workspace.

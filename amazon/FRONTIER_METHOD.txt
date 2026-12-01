@@ -1,0 +1,30 @@
+Recent clearing inventory
+
+Run in this folder with the research Earth Engine project and saved Earth Engine login.
+
+    uv run --no-project --python 3.12 --with earthengine-api --with numpy --with pyproj --with scipy --with requests --with pyshp --with shapely python frontier.py --project YOUR_EE_PROJECT --workers 4
+
+The script writes out/frontier/inventory.json for the Sentinel downloader, plus summary.json, sample caches and one NumPy mask per accepted chip. Each mask aligns with the 144 × 144, 10 m UTM grid returned by composites.grid_for(). The key named clearing contains the eight-connected, same-year forest-loss component intersecting the seed, allowing up to 30 m for differences between sampling grids. The 1.44 km chip can truncate a component. patch_reaches_chip_edge records that case. Area and dimensions refer only to the part inside the chip. Hansen's native 30 m mask is sampled by nearest neighbor on the 10 m review grid.
+
+Hansen Global Forest Change v1.13 supplies calendar years 2023–2025. The initial screen uses lossyear 23–25, land pixels and treecover2000 ≥ 30%. For 2026 the source is GLAD-S2 confidence ≥ 2, with the first alert from January 1 through July 31. The date band is integer days since December 31, 2018. GLAD monitors primary humid forest and flags disturbed tree cover. Each alert still needs scene evidence of open ground in the post-clearing period. The different source footprints and date definitions limit comparisons across 2025 and 2026. The end-of-July cutoff leaves time for post-alert dry-season imagery.
+
+The AOIs are FAO GAUL 2025 boundaries for Lábrea, Boca do Acre and Apuí in Amazonas and all of Rondônia. Northern Mato Grosso is its GAUL state geometry intersected with the 2025 IBGE Amazon biome and latitude north of 13° S. The biome file is transformed from SIRGAS 2000 to WGS 84, clipped to the local window and simplified by 0.001 degrees. Bolivia uses all of Pando and the portions of Beni and La Paz north of 14° S. The geographic cutoff defines this pilot's Bolivian AOI. The IBGE source archive URL, SHA-256 and processed geometry are recorded in out/frontier/ibge_biome_mt_window.json.
+
+The seeded sample draws 24 points per AOI and year from a 240 m nearest-neighbor classification on the local UTM grid. It considers up to 16 points per stratum in a deterministic order and accepts up to four suitable chips. A component must contain 1.2 ha of marked pixels, span 100 m along both axes and have an estimated maximum inscribed width of at least 100 m. Those thresholds favor patches wide enough to expose the lower end of the target size range. The histogram gives broad projected-area estimates by zone and year. It uses coarse grid samples and prioritizes later years in overlapping source pixels. Forest-loss points sample area, so large patches have a higher chance of selection. Patch and image coverage is limited to the accepted chips and their masks.
+
+Sources
+
+Hansen v1.13 Earth Engine catalog
+https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2025_v1_13
+
+University of Maryland GLAD alerts and Earth Engine example
+https://glad.umd.edu/dataset/glad-forest-alerts
+
+FAO Open Foris WHISP implementation of GLAD-S2 date and confidence decoding
+https://github.com/forestdatapartnership/whisp/blob/main/src/openforis_whisp/datasets.py
+
+FAO GAUL 2025 administrative boundaries, CC BY 4.0
+https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2025_level2
+
+IBGE Brazil's biomes at 1:250,000, 2025 edition
+https://geoftp.ibge.gov.br/informacoes_ambientais/estudos_ambientais/biomas/vetores/
