@@ -71,3 +71,27 @@ The replay applies the frozen detector thresholds and archived ranking.
   uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio --with matplotlib --with pillow --with requests python evaluate.py --ranked out/audit/rejected.csv --output out/audit/review --limit 8
 
 Use the separate ranks in out/audit/review for the image assessment.
+
+Independent bank-first retest
+
+See HOLDOUT_PROTOCOL.txt for the two-version test and HOLDOUT_TERRAIN.txt
+for the exact 1 m holdout rebuild. Use the local holdout register and its
+archived source grades. fetch_holdout_register.py prepares the source
+snapshot and freezes the grades against the terrain coverage.
+
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio python detect_banks.py --synthetic
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio python detect_banks.py
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio python detect.py --dtm inputs/holdout/dtm.tif --output out/holdout/baseline
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio python detect_banks.py --dtm inputs/holdout/dtm.tif --output out/holdout/bank_first
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio --with matplotlib --with pillow --with requests python evaluate.py --dtm inputs/holdout/dtm.tif --register inputs/holdout/register.json --ranked out/holdout/bank_first/ranked.csv --output out/holdout/review
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio --with matplotlib --with pillow --with requests python compare_detectors.py --review out/holdout/review/assessment.json
+
+The original comparison uses out/holdout/freeze.json with SHA-256 fields
+baseline_sha256 and bank_first_sha256 for the two scripts, and fields
+holdout_dtm_sha256 and holdout_register_sha256 for the scored terrain and
+frozen register. Compute hashes from the exact files before running either
+version on the independent terrain. Store the first twelve reviewed labels
+as JSON objects with integer rank, label, evidence text and a distinct
+register_id for those classified as registered_rath. The other allowed
+labels are lookalike, other_archaeology and unresolved. The visual sheet
+includes geographic sites and is retained in the private review folder.

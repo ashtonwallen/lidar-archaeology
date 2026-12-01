@@ -1,0 +1,26 @@
+Independent Roscommon lidar terrain
+
+From this folder, rebuild the frozen terrain using the cached official registry pre-screen and public tile archives.
+
+    uv run --no-project --python 3.12 --with requests --with py7zr --with rasterio --with numpy python fetch_holdout_terrain.py --bounds-itm 580000 776000 584000 780000
+
+The holdout uses four adjoining 2 km × 2 km tiles from the 2016 GSI/DCHG/Discovery Programme Roscommon survey. The native 1 m grids are Irish Transverse Mercator, EPSG:2157, with elevations in metres above Malin Head. Each official ZIP contains a named bare-earth DTM in ESRI ASCII grid format and XML with the tile bounds, EPSG code, native pixel size and flight date. The DSM remains in each archive. Both detector versions can use the same DTM file without an adjacent DSM. The DTM cells retain their original elevations at their original grid positions. Only the NoData sentinel is standardized.
+
+The 4 km × 4 km rectangle lies 14 km north of the previously searched Roscommon footprint and excludes its 100 m buffer. It contains 15.952 km² of valid terrain. The script separately saves the aligned validity mask and a terrain manifest with tile URLs, archive hashes, source flight dates, CRS, grid, area and output hash.
+
+Selection used the national monuments register and native-raster validity only. Complete, geographically disjoint 2×2 blocks were ordered by the number of provisionally documented extant raths, statutory-reference agreement, then southwest grid coordinates. The first eligible block also had to supply 8–20 km² of valid terrain and at least six provisionally surviving raths with valid centers and at least 95% coverage in their 120 m reference windows. Reference descriptions and manual preservation grades are kept with the private evaluation materials. This control-enriched sample supports out-of-area calibration against known raths, with a limited basis for estimating countywide candidate precision.
+
+Terrain and validity mask
+inputs/holdout/dtm.tif
+inputs/holdout/dtm_valid.tif
+
+Source and assembly details
+inputs/holdout/terrain_manifest.json
+
+Official terrain archive index
+https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_DCHG_DP_IE26_ITM/FeatureServer/0
+
+GSI Open Topographic Lidar Data catalogue and attribution
+https://data.gov.ie/dataset/open-topographic-lidar-data
+
+Contains Irish Public Sector Data (Geological Survey Ireland) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.

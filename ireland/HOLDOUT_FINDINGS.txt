@@ -1,0 +1,57 @@
+Independent Roscommon ringfort retest
+2026-12-01 | The revised shortlist passed the visual gate.
+
+Both detectors processed the same 22,737 coarse proposals over 15.952 km²
+of valid native 1 m bare-earth terrain. The holdout used four 2016 tiles
+14 km north of the development area. Its 28 positive controls were fixed
+from published rath descriptions and actual terrain coverage before either
+detector scored the holdout. The block was selected for a high density of
+documented surviving raths. The results characterize this control-enriched
+block.
+
+Detector                     Retained     Controls matched      First 12
+Original bank and ditch            13             13/28            12/12
+Revised bank-first fit            426             25/28             9/12
+
+The counts in the table use one-to-one register-point proximity with a
+radius-dependent tolerance capped at 20 m. The revised list matched all
+13 controls found by the original detector and 12 more. One additional
+control appeared in the first twelve. The other eleven ranked 13–135.
+Only the first twelve revised shapes received the image review described
+below. The wider-list counts and original top-twelve counts are spatial
+matches.
+
+Visual review
+
+The revised top twelve contained nine visually corroborated registered
+raths, one registered ring-barrow and two registered enclosures. The
+different monument classes had compatible relief and descriptions in the
+Sites and Monuments Record. No modern lookalike or unrecorded site appeared
+in the reviewed set. The ring-barrow and enclosures remain different types
+from raths. The result exceeds the prespecified threshold of three verified
+raths and more verified raths than obvious lookalikes. Some Esri images
+were hazy or dark, and lidar relief and the register provided corroboration
+at those spots. The search stayed within the holdout block.
+
+What changed
+
+The revised refinement tests circles and moderate ellipses near the same
+coarse centres. It scores coherent bank relief or an outward scarp in at
+least nine of sixteen sectors, with rules for coverage across quadrants
+and gaps. A coincident outer ditch raises the score. The scoring still
+penalizes pond-like floors, drainage responses and extended linear features.
+Both versions used the same DTM without a DSM. The calibration on the
+original southern Roscommon block put Carrowkeel third, Lisnagroagh fourth
+and Stonepark 86th in the revised ranks. Two previously reviewed roadside
+features also reached the calibration top twelve. These development results
+are separate from the frozen holdout comparison.
+
+The relaxed fit improved the number of documented raths represented in
+the complete ranks. It also expanded the list from 13 to 426 and put fewer
+raths at the top than the original filter in this unusually rich block.
+The comparison measures that trade-off. It supplies no confirmation for
+unreviewed ranks or a region-wide false-positive rate.
+
+REPRODUCE.txt gives the commands. HOLDOUT_PROTOCOL.txt and HOLDOUT_TERRAIN.txt
+describe independence, selection and source data. Private comparison,
+checksums, review sheet and point-by-point labels are in out/holdout.

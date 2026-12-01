@@ -1,4 +1,14 @@
 Roscommon ringfort lidar pilot
+2026-12-01 | Independent bank-first retest complete.
+
+On fresh Roscommon lidar, the original detector matched 13 of 28 covered
+registered raths. The revised detector matched 25 and retained a much longer
+list. The original had 12 register matches in its first twelve ranks and the
+revision had nine. Visual review of the revised first twelve corroborated
+nine raths, one ring-barrow and two enclosures, all recorded. The retest passed
+its shortlist criterion and yielded no unrecorded site in the twelve reviews.
+See HOLDOUT_FINDINGS.txt for the comparison and its limits.
+
 2026-12-01 | Pilot complete. One known rath recovered, two missed.
 
 The blind run retained one of 14,505 coarse proposals. It recovered the

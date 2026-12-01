@@ -12,7 +12,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle
+from matplotlib.patches import Circle, Ellipse
 import numpy as np
 from PIL import Image
 import rasterio
@@ -89,7 +89,8 @@ def interior_raths(dataset, sites):
 
 def crop(dataset, candidate):
     x, y = float(candidate['easting']), float(candidate['northing'])
-    size = math.ceil(max(float(candidate['radius_m']) + 28, 57))
+    outer_radius = float(candidate.get('semi_major_m') or candidate['radius_m'])
+    size = math.ceil(max(outer_radius + 28, 57))
     row, col = dataset.index(x, y)
     window = Window(col - size, row - size, 2 * size + 1, 2 * size + 1)
     z = dataset.read(1, window=window, boundless=True, masked=True, out_dtype='float32').filled(np.nan)
@@ -148,8 +149,13 @@ def draw_review(path, ranked, chips, photos, fit=True):
         cells[0].imshow(light, cmap='gray', extent=extent, vmin=0.18, vmax=0.89)
         cells[1].imshow(relief, cmap='RdBu_r', extent=extent, vmin=-amplitude, vmax=amplitude)
         if fit:
-            cells[1].add_patch(Circle((0, 0), float(candidate['radius_m']), fill=False, ec='#f7dc3e',
-                                      linewidth=0.85, linestyle='--'))
+            style = {'fill': False, 'ec': '#f7dc3e', 'linewidth': 0.85, 'linestyle': '--'}
+            if candidate.get('shape') == 'ellipse':
+                outline = Ellipse((0, 0), 2 * float(candidate['semi_major_m']), 2 * float(candidate['semi_minor_m']),
+                                  angle=90 - float(candidate['axis_bearing_deg']), **style)
+            else:
+                outline = Circle((0, 0), float(candidate['radius_m']), **style)
+            cells[1].add_patch(outline)
         if photo is None:
             cells[2].text(0.5, 0.5, 'Image unavailable', ha='center', va='center', transform=cells[2].transAxes)
         else:

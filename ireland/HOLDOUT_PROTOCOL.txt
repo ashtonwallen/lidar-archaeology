@@ -1,0 +1,25 @@
+Roscommon bank-first retest
+2026-12-01 | Validation protocol
+
+Use the original 2018 Roscommon block as development data. The original
+circular detector and its coarse proposals are the baseline. Develop the
+bank-first refinement on the original documented positives and lookalikes.
+Freeze and hash the scripts before running them on the independent block.
+
+Choose one fresh block using public terrain coverage and extant ringfort
+descriptions. Check 1 m raster validity around each named control. Keep the
+new block outside the original mosaic. Freeze the control labels before
+joining any ranks. Run both versions on the same bare-earth raster. This
+comparison uses elevation alone to isolate the effect of the revised fit.
+
+Report the full-list and first-twelve recovery of the documented surviving
+controls for each version. A match to a register point is provisional until
+the geometry is checked. Review up to twelve bank-first shapes using relief
+and recent aerial imagery. The criterion for a broader search is at least
+three distinct visually corroborated registered raths and more corroborated
+raths than obvious lookalikes in that review. Ambiguous shapes are reported
+on their own. Unmatched shapes with coherent evidence receive a short local
+record and historical-map check. The pilot covers one selected block.
+
+All per-location outputs, imagery and private comparison files remain under
+inputs/holdout and out. Publish methods and aggregate results only.
