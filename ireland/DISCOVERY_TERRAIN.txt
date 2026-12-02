@@ -1,0 +1,39 @@
+Discovery terrain in central Roscommon
+
+Rebuild the one frozen rectangle from this folder.
+
+    uv run --no-project --python 3.12 --with requests --with py7zr --with rasterio --with numpy python fetch_discovery_terrain.py
+
+The selected 4 km × 4 km block contains 15.492 km² of valid 1 m terrain from Geological Survey Ireland's public 2016 archives. All four selected tiles were flown on 15 August 2016. The mosaic preserves native cell positions and elevation values in Irish Transverse Mercator, EPSG:2157, with elevations in metres above Malin Head. A separate mask preserves the source coverage. The source ZIPs retain the DSMs. The analysis raster directory has no adjacent DSM.
+
+The block was fixed from archive coverage, prior search footprints, public land cover and documented survey locality. The nearest edge-to-edge distances to the 2018 development and 2016 holdout rectangles are 8.944 km and 2.828 km. The 2021 ESA WorldCover 100 m category sample estimates that 98.88% of the rectangle is grassland or crop. The public GSI indexes yielded only 2 m data near the Funshinagh documentary gap. The selected south block is separate from the identified Rathcroghan core townlands, Carns and Tulsk. The west and north options approach known Castles in Communities, GRASP or Rathcroghan research footprints.
+
+Two published activities meet the rectangle near its edges. The Timanagh overlap is 0.242 km² in the northwest corner, in the townland where a 2017 walkover reported a moated feature. The N60 realignment's named townlands overlap 1.594 km² at the southeast edge. Those townland boundaries give a conservative locality check. TII's published N60 centerline crosses the southern edge and occupies 1.032 km within those named townlands in this rectangle. The final road centerline and townland limits carry different information from the exact 2011–16 geophysical and testing footprints. The online CPO case lists the inspector report, order and direction but provides no maps of the acquired parcels. These peripheral data support a proximity check on any detector result before interpreting novelty. No geometry was removed from the DTM.
+
+Reproduction evidence
+inputs/discovery/terrain_plan.json
+inputs/discovery/terrain_manifest.json
+inputs/discovery/independent_2016_block_options.json
+inputs/discovery/documented_activity_townland_overlaps_itm.geojson
+inputs/discovery/n60_centerline_context_itm.geojson
+inputs/discovery/funshinagh_coverage_queries.json
+
+Sources
+
+GSI lidar source and credit
+https://gsi.geodata.gov.ie/server/rest/services/Lidar/IE_GSI_LiDAR_Coverage_GSI_DCHG_DP_IE26_ITM/FeatureServer/0
+
+Tailte Éireann townland boundaries, 20 m generalized
+https://data.gov.ie/dataset/townlands-national-statutory-boundaries-2019-generalised-20m
+
+ESA WorldCover 2021 v200
+https://developers.google.com/earth-engine/datasets/catalog/ESA_WorldCover_v200
+
+N60 Oran realignment formal case and TII road line
+https://www.pleanala.ie/en-ie/case/ch3253
+https://services1.arcgis.com/nlVgVHPnclpXUcav/arcgis/rest/services/GIS_Routes_CM/FeatureServer/0
+
+Timanagh published fieldwalking observation
+https://excavations.ie/report/2017/Roscommon/0026262/
+
+Contains Irish Public Sector Data (Geological Survey Ireland) licensed under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence.

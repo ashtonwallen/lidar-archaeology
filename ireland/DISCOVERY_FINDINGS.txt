@@ -1,0 +1,61 @@
+County Roscommon ringfort discovery pass
+2026-12-01 | Complete. Zero unmatched shapes. Irish ringfort search parked.
+
+The original, frozen circular bank-and-ditch detector processed 25,147
+coarse proposals in 15.492 km² of valid 1 m terrain and retained seven
+shapes. All seven have a distinct registered rath 1.58–2.92 m from the
+fitted centre and overlap that rath's published locator zone. The official
+site descriptions independently identify the corresponding banks and
+ditches. The small numerical separations measure agreement with map
+points and inherit the register's positional uncertainty.
+
+The register check left an empty discovery image-review queue. The 1837
+map renderer passed a
+separate source and registration check on three known controls. The
+stopping condition was met before historical-map review of discovery
+features. The result is bounded to the original paired detector and the
+selected hillside and pasture block. No unrecorded site was identified.
+
+Coverage and prior survey evidence
+
+Four adjoining GSI tiles from the August 2016 flight make a 4 km square
+with 15.492 km² of finite native bare-earth elevations. The mosaic is
+separate from both earlier detector-test blocks. It is at least 8.37 km
+from the six named townlands of the documented Rathcroghan core. Published
+Rathcroghan investigations cover named and targeted areas. The Discovery
+Programme also reported a wider 70 km² aerial survey in 2005–06. Its full
+perimeter could not be recovered, so overlap with that earlier aerial
+survey remains unresolved. This is a gap relative to documented focused
+survey coverage. It does not establish an absence of earlier observation.
+
+The literature checks identified Timanagh fieldwalking and N60 Oran
+realignment work near the block edges. The shortlist screen also excluded
+fits intersecting Timanagh and the five N60-named townland intersections.
+These are conservative locality exclusions. The actual walked plots and
+trench-area boundaries are incompletely available. No retained shapes
+intersected them. The Funshinagh alternative had a documented field
+coverage gap, but its indexed source datasets overlapped at 2 m and the
+frozen detector expects native 1 m terrain.
+
+Recording and reproduction
+
+The discovery snapshot queried 57 SMR point records and 32 locator zones
+with a 200 m halo. See DISCOVERY_TERRAIN.txt for source data and REPRODUCE.txt
+for the commands. Point-to-record evidence and the intake freeze are in
+out/discovery. The detailed survey audit is in inputs/discovery/PRIOR_SURVEYS.txt.
+The screening table preserves all original ranks. The unmatched CSV contains
+only its header.
+
+Official archaeology register and locator-zone definition
+https://data.gov.ie/dataset/national-monuments-service-archaeological-survey-of-ireland
+
+Royal Irish Academy report on the focused Rathcroghan Field System Survey
+https://www.ria.ie/assets/uploads/2024/05/dwhs_report_2016_dempsey_rathcroghan_for_web.pdf
+
+Discovery Programme annual reports on the wider aerial survey
+https://discoveryprogramme.ie/assets/uploads/2021/04/2005_Annual_Report_WEB.pdf
+https://discoveryprogramme.ie/assets/uploads/2021/04/2006_Annual_Report_WEB.pdf
+
+Timanagh and N60 published archaeological work
+https://excavations.ie/report/2017/Roscommon/0026262/
+https://excavations.ie/report/2016/Roscommon/0027696/

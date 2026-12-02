@@ -9,7 +9,7 @@ Searches of public lidar and satellite imagery for unrecorded archaeological sit
 | Ohio | Hopewell ring earthworks | All 36 top candidates were modern or natural features. |
 | England | Roman roads along gaps in the Itiner-e map | Every candidate was a hedge, field boundary, drain, or stream bank. |
 | Southern Amazon | Geometry in recent forest clearings | Sentinel‑2 resolved two published ditch traces. A 124-chip pilot reviewed 21 spots and yielded zero leads. [Methods and results](amazon/RESEARCH_STATUS.txt) |
-| County Roscommon | Earthen ringforts | On a separate 15.95 km² block, the revised detector matched 25 of 28 documented raths versus 13 for the original. All twelve reviewed shapes were recorded. [Methods and results](ireland/HOLDOUT_FINDINGS.txt) |
+| County Roscommon | Earthen ringforts | All seven strict detections on the 15.49 km² discovery block matched recorded raths. The search is parked. [Discovery pass](ireland/DISCOVERY_FINDINGS.txt) · [Detector comparison](ireland/HOLDOUT_FINDINGS.txt) |
 
 ## Mexico
 

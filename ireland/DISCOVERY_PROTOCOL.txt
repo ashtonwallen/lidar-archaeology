@@ -1,0 +1,21 @@
+Irish ringfort discovery pass
+2026-12-01 | Protocol
+
+Select one fresh native 1 m terrain block using the published map of prior
+survey coverage and available lidar. Check disjointness from both Roscommon
+test blocks. Record the boundary of each relevant published study and what
+its stated limits imply for this block. A sparse monuments register alone
+does not measure coverage. No detector scores enter block selection.
+
+Run the original, frozen circular bank-and-ditch detector on the selected
+bare-earth raster. Use the live national Sites and Monuments Record points
+and location zones to remove possible matches from the discovery shortlist.
+The point and zone screen errs on the side of holding potentially recorded
+features for comparison. Keep the original scores and rank order.
+
+Review up to twelve remaining spots against relief, aerial imagery and
+historical mapping. Use archival map marks to test prior recording, earlier
+land use or modern changes. An empty register match or historical map cannot
+establish an unrecorded archaeological site by itself. Record why each
+reviewed hit did or did not advance. Stop at this selected block and original
+detector pass. Keep candidate coordinates, chips and evidence local.

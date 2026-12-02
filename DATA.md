@@ -1,10 +1,10 @@
 # Data not in this repo
 
-1209 files (2.2 GB) used by this project are not published: raw downloads, third-party scans and large intermediate files. Each one is listed with its size and SHA-256 in `data-manifest.csv`, so a re-download can be checked against what was used. Where each file came from is in the project's notes and download scripts.
+1233 files (2.3 GB) used by this project are not published: raw downloads, third-party scans and large intermediate files. Each one is listed with its size and SHA-256 in `data-manifest.csv`, so a re-download can be checked against what was used. Where each file came from is in the project's notes and download scripts.
 
 | Folder | Files | Size |
 |---|---:|---:|
-| `ireland/inputs` | 42 | 121.5 MB |
+| `ireland/inputs` | 66 | 197.1 MB |
 | `ohio/known` | 1 | 5.9 KB |
 | `ohio/out` | 40 | 8.3 MB |
 | `ohio/scan` | 71 | 165.3 KB |

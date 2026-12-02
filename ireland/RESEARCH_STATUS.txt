@@ -1,4 +1,11 @@
 Roscommon ringfort lidar pilot
+2026-12-01 | Discovery pass complete. Irish ringfort search parked.
+
+The frozen original detector retained seven shapes in a fresh 15.492 km²
+block. Each matched a different registered rath within 3 m and overlapped
+its corresponding register zone. No unmatched shapes advanced to review.
+See DISCOVERY_FINDINGS.txt for the prior survey coverage evidence and limits.
+
 2026-12-01 | Independent bank-first retest complete.
 
 On fresh Roscommon lidar, the original detector matched 13 of 28 covered

@@ -95,3 +95,34 @@ as JSON objects with integer rank, label, evidence text and a distinct
 register_id for those classified as registered_rath. The other allowed
 labels are lookalike, other_archaeology and unresolved. The visual sheet
 includes geographic sites and is retained in the private review folder.
+
+One-block discovery pass
+
+Use the sealed discovery plan and input snapshots under inputs/discovery.
+DISCOVERY_TERRAIN.txt has the terrain provenance. The shortlist exclusions
+merge the named Timanagh walkover locality and the block intersections of
+the five N60 townlands named in public records. These are locality buffers
+for prior work. The research notes document their distinction from actual
+trench or survey parcel boundaries.
+
+  uv run --no-project --python 3.12 --with requests --with py7zr --with rasterio --with numpy python fetch_discovery_terrain.py
+  uv run --no-project --python 3.12 --with shapely python fetch_discovery_register.py --bounds 574000 770000 578000 774000
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio python detect.py --dtm inputs/discovery/dtm.tif --output out/discovery/strict
+  uv run --no-project --python 3.12 --with shapely --with numpy --with scipy --with rasterio python screen_discovery.py --survey-areas inputs/discovery/shortlist_exclusions.geojson
+
+The archived copies reproduce the run. A fresh register query can reflect
+changes since the saved snapshot. The numerical screen excludes a prior
+locality touching the fitted footprint, or a possible register association.
+A point triggers the screen within the greater of 25 m and the outer fit
+radius plus 10 m. A locator zone acts when it covers the centre or at least
+20% of the fitted footprint. The strict ranking is preserved throughout.
+
+If unmatched rows exist, only those in unmatched.csv are eligible for image
+review. The recorded run had zero unmatched rows.
+
+  uv run --no-project --python 3.12 --with numpy --with scipy --with rasterio --with matplotlib --with pillow --with requests python evaluate.py --dtm inputs/discovery/dtm.tif --register inputs/discovery/register.json --ranked out/discovery/unmatched.csv --output out/discovery/review
+  uv run --no-project --python 3.12 --with numpy --with rasterio --with matplotlib --with pillow --with requests python historical_review.py --ranked out/discovery/unmatched.csv --output out/discovery/historical
+
+Roscommon County Library supplies the 1837 six-inch maps. Check surrounding
+features because historical map alignment varies locally.
+https://www.roscommoncoco.ie/maps/
